@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1efe8"><meta name="description" content="studio ak — estúdio criativo independente. Design, direção criativa, conteúdo e produção visual.">
 <title>studio ak — Independent creative studio</title>
-<meta name="studio-ak-version" content="18">
+<meta name="studio-ak-version" content="19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap">
@@ -145,7 +145,7 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
       particles.push({hx:cx,hy:cy,x:cx,y:cy,gx:x,gy:y,vx:0,vy:0,
         r:cell*(.39+((hash>>>4)%100)/430),color:image[i]>100?accent:ink,
         spin:((hash%2000)/1000-1), threshold:.09+((hash>>>11)%100)/100*.15,
-        angle:((hash>>>6)%6283)/1000, grain:((hash>>>17)%100)/100, alive:0, age:0, hold:0});
+        angle:((hash>>>6)%6283)/1000, grain:((hash>>>17)%100)/100, alive:0, age:0, hold:0, returnT:0, settle:1});
     }
     activeParticles=false;
   }
@@ -194,7 +194,7 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
     const R=Math.min(W*.145,H*.39)*(0.78+energy*.65), R2=R*R;
     const axisX=pointer.dirX,axisY=pointer.dirY;
     const elong=1+energy*.8, vmax=R*13;
-    const phase=time*.9, dragFly=Math.exp(-dt*3.9), dragReturn=Math.exp(-dt*15);
+    const phase=time*.9, dragFly=Math.exp(-dt*3.9);
     activeParticles=false;
     for(const p of particles){
       const dx=p.hx-pointer.x,dy=p.hy-pointer.y;
@@ -222,20 +222,35 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
       const floating=hit||p.hold>0;
       const turbulence=R*(1.4+energy*3.8);
       if(floating){
+        p.returnT=0;p.settle=1;
         const spring=8+p.grain*6;
         // Weak, non-radial turbulence keeps grains moving even at rest.
         const ax=Math.sin(p.angle+time*(2.0+p.grain*2)+p.hy/R*3)*turbulence;
         const ay=Math.cos(p.angle*1.7-time*(2.1+p.grain)+p.hx/R*3)*turbulence;
         p.vx=(p.vx+((p.hx-p.x)*spring+ax+axisX*energy*R*4)*dt)*dragFly;
         p.vy=(p.vy+((p.hy-p.y)*spring+ay+axisY*energy*R*4)*dt)*dragFly;
+        p.vx=Math.max(-vmax,Math.min(vmax,p.vx));p.vy=Math.max(-vmax,Math.min(vmax,p.vy));
+        p.x+=p.vx*dt;p.y+=p.vy*dt;
       }else{
-        // Critically damped return: no residual grains or prolonged oscillation.
-        p.vx=(p.vx+(p.hx-p.x)*100*dt)*dragReturn;
-        p.vy=(p.vy+(p.hy-p.y)*100*dt)*dragReturn;
+        // V19: finite cubic return, with a bounded momentum tangent and zero landing velocity.
+        if(!p.returnT){
+          const d=Math.hypot(p.x-p.hx,p.y-p.hy);
+          p.returnX=p.x;p.returnY=p.y;
+          p.returnDuration=.24+.34*Math.min(1,d/(W*.075));
+          const v=Math.hypot(p.vx,p.vy), tangent=Math.min(p.returnDuration/3,d*.32/Math.max(v,.001));
+          p.controlX=p.x+p.vx*tangent;p.controlY=p.y+p.vy*tangent;
+        }
+        p.returnT+=dt;
+        const t=Math.min(1,p.returnT/p.returnDuration), u=1-t;
+        if(t>=1){p.x=p.hx;p.y=p.hy;p.vx=p.vy=p.alive=p.age=p.hold=p.returnT=0;p.settle=1;continue;}
+        const oldX=p.x,oldY=p.y;
+        p.x=p.hx+u*u*u*(p.returnX-p.hx)+3*u*u*t*(p.controlX-p.hx);
+        p.y=p.hy+u*u*u*(p.returnY-p.hy)+3*u*u*t*(p.controlY-p.hy);
+        p.vx=(p.x-oldX)/dt;p.vy=(p.y-oldY)/dt;
+        // Fuse the grain into the original ink by geometry, never opacity.
+        const s=Math.min(1,Math.hypot(p.x-p.hx,p.y-p.hy)/(cell*3));
+        p.settle=s*s*(3-2*s);
       }
-      p.vx=Math.max(-vmax,Math.min(vmax,p.vx));p.vy=Math.max(-vmax,Math.min(vmax,p.vy));
-      p.x+=p.vx*dt;p.y+=p.vy*dt;
-      if(!floating&&Math.abs(p.x-p.hx)+Math.abs(p.y-p.hy)<cell*.85&&Math.abs(p.vx)+Math.abs(p.vy)<cell*12){p.x=p.hx;p.y=p.hy;p.vx=p.vy=p.alive=p.age=p.hold=0;continue;}
       activeParticles=true;
     }
   }
@@ -247,11 +262,15 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
       ctx.translate(offsetX,offsetY);ctx.drawImage(source,0,0);
       if(!activeParticles||reduced.matches)return;
       // Integer-aligned holes; never use partial opacity to dissolve the ink.
-      for(const p of particles){if(p.alive)ctx.clearRect(p.gx,p.gy,cell,cell);}
+      for(const p of particles){
+        if(!p.alive)continue;
+        const hole=Math.round(cell*p.settle);
+        if(hole){const inset=Math.floor((cell-hole)/2);ctx.clearRect(p.gx+inset,p.gy+inset,hole,hole);}
+      }
       for(const color of [ink,accent]){
         ctx.fillStyle=color;ctx.beginPath();
-        for(const p of particles){if(!p.alive||p.color!==color)continue;
-          const r=Math.max(.35,p.r);
+        for(const p of particles){if(!p.alive||p.color!==color||p.settle*cell<.5)continue;
+          const r=Math.max(.35,p.r)*p.settle;
           ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);
         }
         ctx.fill();

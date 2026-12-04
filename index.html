@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8"><meta name="description" content="studio ak — estúdio criativo independente. Design, direção criativa, conteúdo e produção visual.">
+<title>studio ak — Independent creative studio</title>
+<style>
+:root{--paper:#f1efe8;--ink:#181817;--accent:#e34429;--line:#c9c6bd;--pad:clamp(20px,5vw,82px);--sans:Graphik,Arial,Helvetica,sans-serif;--mono:'Courier New',monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}::selection{background:var(--accent);color:var(--paper)}.wrap{padding-inline:var(--pad)}.micro{font:700 11px/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}.header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:17px var(--pad);gap:20px}.brand{font-size:19px;font-weight:900;letter-spacing:-.085em;line-height:.92}.brand span{color:var(--accent)}.nav{display:flex;align-items:center;gap:25px}.nav a{font-size:12px;font-weight:700}.nav a:hover,.nav a:focus-visible{color:var(--accent)}.contactlink{border-bottom:1px solid currentColor;padding-bottom:3px}.hero{padding-top:clamp(36px,6vw,92px);padding-bottom:35px;min-height:calc(95svh - 65px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.hero-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.hero-top .micro:last-child{text-align:right}.hero-grid{display:grid;grid-template-columns:1fr .7fr;align-items:center;gap:20px;margin-block:clamp(30px,5vw,65px)}h1{font-size:clamp(68px,12.7vw,210px);font-weight:900;letter-spacing:-.105em;line-height:.81;margin:0;position:relative;z-index:2}h1 span{display:block}h1 .accent{color:var(--accent)}.kinetic{position:relative;aspect-ratio:1;display:grid;place-items:center;max-width:540px;justify-self:end;width:100%;overflow:hidden}.kinetic svg{width:100%;height:100%;overflow:visible}.orbit{transform-origin:200px 200px;animation:rotate 24s linear infinite}.orbit.reverse{animation-direction:reverse;animation-duration:32s}.pulse{transform-origin:200px 200px;animation:pulse 8s ease-in-out infinite}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:rotate(-8deg) scale(.91)}50%{transform:rotate(9deg) scale(1.04)}}.kinetic.paused *{animation-play-state:paused!important}.motion-btn{position:absolute;bottom:3px;right:3px;background:none;border:1px solid var(--line);border-radius:50%;width:33px;height:33px;cursor:pointer;font-size:12px;display:grid;place-items:center}.hero-bottom{border-top:1px solid var(--ink);padding-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}.hero-bottom p{font-size:clamp(18px,2.2vw,32px);letter-spacing:-.045em;line-height:1.14;margin:0;max-width:620px}.hero-bottom .micro{justify-self:end;text-align:right}.section{padding-block:clamp(68px,10vw,150px);scroll-margin-top:65px}.section-label{display:flex;gap:12px;align-items:center;margin-bottom:35px}.section-label:before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%}.section h2{font-size:clamp(43px,7.1vw,112px);letter-spacing:-.085em;line-height:.94;margin:0;font-weight:800}.about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,7vw,110px)}.about .section-label{grid-column:1/-1;margin-bottom:0}.about h2 em{font-style:normal;color:var(--accent)}.about p{font-size:clamp(19px,2.1vw,30px);line-height:1.35;letter-spacing:-.035em;margin:0 0 20px}.about .small{font-size:15px;line-height:1.6;letter-spacing:0;max-width:540px}.dark{background:var(--ink);color:var(--paper)}.services .section-label{margin-bottom:24px}.services-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:45px}.services-head p{max-width:270px;margin:0;font-size:15px;line-height:1.5;color:#bdbab3}.service{border-top:1px solid #53514e}.service:last-child{border-bottom:1px solid #53514e}.service summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:50px 1fr 36px;align-items:center;gap:10px;padding:24px 0}.service summary::-webkit-details-marker{display:none}.service summary:hover .st,.service[open] .st{color:var(--accent)}.st{font-size:clamp(26px,4.4vw,69px);font-weight:700;letter-spacing:-.065em;line-height:1.02;transition:color .2s}.service .plus{font-size:30px;font-weight:300;text-align:right;transition:transform .2s}.service[open] .plus{transform:rotate(45deg)}.service p{padding:0 45px 25px 60px;max-width:700px;margin:0;color:#cfccc5;font-size:17px;line-height:1.6}.models{border-bottom:1px solid var(--line)}.models h2{max-width:900px;margin-bottom:50px}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.model{padding:24px 24px 35px 0;min-height:220px}.model+.model{border-left:1px solid var(--line);padding-left:24px}.model h3{font-size:clamp(26px,3.5vw,48px);letter-spacing:-.075em;line-height:1;margin:35px 0 14px}.model p{font-size:15px;line-height:1.55;max-width:300px;margin:0}.experience{display:grid;grid-template-columns:1fr 1fr;gap:50px}.experience .section-label{grid-column:1/-1;margin:0}.experience .big{font-size:clamp(95px,17vw,260px);line-height:.8;font-weight:900;letter-spacing:-.12em;color:var(--accent)}.experience .big small{display:block;font:700 12px/1.3 var(--mono);letter-spacing:0;color:var(--ink);margin-top:28px}.experience h3{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.07em;margin:0 0 20px}.experience p{font-size:17px;line-height:1.55;max-width:570px}.credits{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-size:13px;line-height:1.7;color:#575650}.contact{background:var(--accent);color:var(--ink);padding-block:clamp(50px,8vw,120px)}.contact .section-label:before{background:var(--ink)}.contact h2{font-size:clamp(64px,13vw,190px);line-height:.83;letter-spacing:-.1em;margin:0 0 40px}.contact h2 span{display:block}.contact-bottom{border-top:1px solid var(--ink);padding-top:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact-bottom p{font-size:17px;margin:0;max-width:480px;line-height:1.4}.cta{font-size:clamp(15px,2vw,24px);font-weight:700;letter-spacing:-.04em;border:1px solid var(--ink);border-radius:100px;padding:15px 23px;white-space:nowrap;transition:background .2s,color .2s}.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--paper)}.footer{padding-block:19px;display:flex;justify-content:space-between;gap:15px;align-items:center}.footer a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:760px){.nav{gap:13px}.nav a{font-size:11px}.nav a:nth-child(2){display:none}.hero{min-height:0;padding-top:32px}.hero-grid{grid-template-columns:1fr;gap:0;margin:44px 0 25px}h1{font-size:clamp(70px,18vw,145px)}.kinetic{max-width:280px;width:65%;margin-top:-3vw;justify-self:end}.hero-bottom{grid-template-columns:1fr;gap:20px}.hero-bottom .micro{justify-self:start;text-align:left}.about,.experience{grid-template-columns:1fr;gap:30px}.services-head{display:block}.services-head p{margin-top:20px}.service summary{grid-template-columns:30px 1fr 24px;gap:8px;padding:21px 0}.service p{padding-left:38px;padding-right:10px;font-size:15px}.model-grid{grid-template-columns:1fr}.model{min-height:0;padding:20px 0 26px}.model+.model{border-left:0;border-top:1px solid var(--line);padding-left:0}.model h3{margin-top:18px}.contact-bottom{align-items:flex-start;flex-direction:column}.footer{font-size:9px;align-items:flex-start}.footer .micro{font-size:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@font-face{font-family:Graphik;src:local('Graphik Regular'),local('Graphik-Regular'),url('./Graphik/Graphik-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:local('Graphik Medium'),local('Graphik-Medium'),url('./Graphik/Graphik-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:local('Graphik Semibold'),local('Graphik-Semibold'),url('./Graphik/Graphik-Semibold.otf') format('opentype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Graphik;src:local('Graphik Bold'),local('Graphik-Bold'),url('./Graphik/Graphik-Bold.otf') format('opentype');font-weight:700 900;font-style:normal;font-display:swap}
+.brand{display:block;flex:0 0 auto;width:clamp(120px,14vw,175px);line-height:0}.brand svg{display:block;width:100%;height:auto}.footer .brand{width:128px}
+h1,.section h2,.experience .big{font-weight:700}.st,.model h3{font-weight:600}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}
+h1>span{white-space:nowrap}h1>span:last-child{font-size:.64em!important}
+.icon-orbit{transform-origin:200px 200px;animation:rotate 28s linear infinite}.icon-cell{transform-box:fill-box;transform-origin:center;animation:cellturn 8s ease-in-out infinite}.icon-cell:nth-child(2){animation-delay:-2s}.icon-cell:nth-child(3){animation-delay:-4s}.icon-cell:nth-child(4){animation-delay:-6s}@keyframes cellturn{0%,100%{transform:rotate(0deg)}50%{transform:rotate(180deg)}}
+@media(max-width:760px){.brand{width:116px}.hero-grid{grid-template-columns:1fr}h1>span:last-child{font-size:.64em!important}.footer .brand{width:90px}.footer{flex-wrap:wrap}.header{gap:10px}.nav{gap:11px}.nav a{white-space:nowrap}}
+
+/* V03: editorial typography, readable optical spacing and responsive layout */
+.accent{color:var(--accent)}
+.hero-grid{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(16px,3vw,52px)}
+h1{font-size:clamp(38px,7.65vw,138px);line-height:.98;letter-spacing:-.052em;font-weight:700;min-width:0}
+h1>span{display:block;white-space:nowrap;font-size:1em!important}
+h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
+.section h2{letter-spacing:-.052em;line-height:1.01}.st,.model h3,.experience h3{letter-spacing:-.035em}.contact h2{letter-spacing:-.055em;line-height:.94;font-size:clamp(54px,11vw,168px)}
+.experience{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,78px)}.experience .section-label{margin:0}.experience h2{font-size:clamp(37px,5.2vw,83px);line-height:1;letter-spacing:-.05em}.exp-sign{display:flex;flex-direction:column;gap:5px;margin-top:35px;font-size:15px}.exp-sign span{font-size:12px;color:#575650}.exp-copy p{font-size:clamp(16px,1.45vw,21px);line-height:1.55;letter-spacing:-.012em;margin:0 0 22px;max-width:660px}.exp-copy .exp-end{font-weight:700;line-height:1.3;font-size:clamp(19px,2.2vw,31px);letter-spacing:-.035em;margin-top:35px}.portfolio-link{font-size:13px;border-bottom:1px solid currentColor;padding-bottom:3px}.portfolio-link:hover{color:var(--accent)}
+.recognition{grid-column:1/-1;border-top:1px solid var(--line);padding-top:27px}.rec-label{margin:0 0 18px}.award-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.award{padding:20px 12px;min-height:124px;display:flex;flex-direction:column;justify-content:center;gap:12px}.award+.award{border-left:1px solid var(--line)}.award strong{font-size:clamp(15px,1.6vw,25px);letter-spacing:-.045em;line-height:1.08}.award span{font:400 11px/1.3 var(--mono);color:#575650}.jury-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:65%;margin-bottom:0}
+@media(max-width:1000px){.exp-nav{display:none}.award-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.award:nth-child(4){border-left:0}.award:nth-child(n+4){border-top:1px solid var(--line)}.jury-grid{max-width:100%}}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:10px;margin:45px 0 25px}h1{font-size:clamp(38px,11.6vw,84px);line-height:1;letter-spacing:-.052em}h1>span:last-child{font-size:1em!important}.kinetic{margin-top:10px;width:57%;max-width:250px}.experience{grid-template-columns:minmax(0,1fr)}.experience h2{font-size:clamp(39px,10vw,72px)}.award{padding:18px 8px;min-height:105px}.award strong{font-size:17px}.award span{font-size:10px}.nav a:nth-child(2){display:inline}.nav a:nth-child(3){display:none}.contact h2{font-size:clamp(45px,12vw,95px)}}
+@media(max-width:360px){.nav a:nth-child(2){display:none}h1{font-size:10.8vw}.award strong{font-size:15px}}
+/* V04 — revised copy and navigation */
+.footer{flex-wrap:nowrap;align-items:center}.footer-credit{text-transform:none;white-space:nowrap;text-align:right;margin-left:auto}.nav a{white-space:nowrap}
+@media(max-width:1000px){.nav .exp-nav{display:inline}}
+@media(max-width:760px){.header{flex-wrap:wrap;gap:12px}.nav{width:100%;justify-content:space-between;gap:8px}.nav a,.nav a:nth-child(2),.nav a:nth-child(3){display:inline;font-size:11px}.footer{gap:8px}.footer .brand{width:clamp(65px,20vw,90px)}.footer .footer-credit{font-size:clamp(8px,2.15vw,9px);letter-spacing:0}.section{scroll-margin-top:115px}}
+@media(max-width:360px){.nav{gap:5px}.nav a,.nav a:nth-child(2),.nav a:nth-child(3){font-size:10px}}
+
+
+/* V09 — the brand statement itself becomes the interactive graphic. */
+.hero-grid{display:block;min-width:0;margin-block:clamp(34px,5vw,75px)}
+.hero-grid h1{font-size:clamp(34px,13vw,270px);line-height:1.02;letter-spacing:-.045em;margin:0;}
+.hero-grid h1>span{white-space:nowrap}
+.headline-art{position:relative;width:100%;min-width:0}
+.headline-art canvas{display:none;width:100%;height:auto;touch-action:none;cursor:default}
+.headline-art.ready canvas{display:block}
+.headline-art.ready h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.headline-art canvas:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){.hero-grid{margin:clamp(36px,9vw,65px) 0 clamp(30px,7vw,50px)}.hero-grid h1{font-size:12.8vw}.headline-art canvas{touch-action:none}}
+@media(prefers-reduced-motion:reduce){.headline-art canvas{touch-action:pan-y}}
+</style>
+</head><body>
+<header class="header"><a class="brand" href="#top" aria-label="studio ak, início"><svg viewBox="488 439 944 202" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#181817" d="M492.6,603.5h22.8c1,7.9,4.9,12.5,15.6,12.5c9.5,0,13.9-3.6,13.9-9.6c0-6.1-5.2-8.6-17.9-10.5     c-23.5-3.6-32.6-10.3-32.6-27.6c0-18.4,16.9-27.6,35-27.6c19.6,0,34.3,7.1,36.5,27.4h-22.5c-1.4-7.3-5.4-10.7-13.9-10.7     c-7.9,0-12.5,3.7-12.5,9.1c0,5.6,4.2,7.8,17.1,9.6c22.1,3.2,34.3,8.8,34.3,27.7c0,19.1-13.9,29.1-37.2,29.1     C507.3,633.1,493.4,622.6,492.6,603.5z"/><path fill="#181817" d="M584.2,605v-44.8h-11.3v-17.4h11.3v-19.1h24.3v19.1h18.6v17.4h-18.6v42.6c0,7.1,3.6,10.5,9.8,10.5     c3.7,0,6.4-0.5,9.3-1.7v18.9c-3.4,1.2-8.3,2.4-14.9,2.4C594.2,632.9,584.2,623.5,584.2,605z"/><path fill="#181817" d="M636.8,599.8v-57h24.3v53.6c0,12,4.9,17.8,15.4,17.8c10.3,0,18.4-6.4,18.4-19.4v-51.9h24.3v88.4H695     v-13.9c-4.6,9-13.5,15.7-28.1,15.7C649.6,633.1,636.8,623,636.8,599.8z"/><path fill="#181817" d="M729,588.3v-1.4c0-29.1,16.7-46.2,38.9-46.2c14.2,0,23,6.3,27.9,15.2v-53.3h24.3v128.5h-24.3v-14.7     c-4.6,9-15.4,16.6-28.4,16.6C745.9,633.1,729,617.7,729,588.3z M796.4,587.4v-1.4c0-17.6-7.8-26.5-21.1-26.5     c-13.7,0-21.3,9.3-21.3,26.9v1.4c0,17.6,8.5,26.2,20.6,26.2C787.5,614,796.4,605.4,796.4,587.4z"/><path fill="#181817" d="M830.6,517.5c0-7.6,6.1-13.4,13.9-13.4c7.9,0,14,5.7,14,13.4c0,7.6-6.1,13.4-14,13.4     C836.7,530.8,830.6,525.1,830.6,517.5z M832.4,542.8h24.3v88.4h-24.3V542.8z"/><path fill="#181817" d="M867.1,588v-1.4c0-27.7,20.1-45.8,46.7-45.8c26.5,0,46.5,17.8,46.5,45.3v1.4c0,27.9-20.1,45.7-46.7,45.7     C887.2,633.1,867.1,615.5,867.1,588z M935.4,587.6v-1.2c0-16.9-7.9-27.1-21.6-27.1c-13.5,0-21.6,9.8-21.6,26.7v1.4     c0,16.9,7.8,27.1,21.6,27.1C927.5,614.5,935.4,604.4,935.4,587.6z"/><path fill="#E34429" d="M1013.2,590c-11.5,0-20.8,9.3-20.8,20.8c0,11.5,9.3,20.8,20.8,20.8c11.5,0,20.8-9.3,20.8-20.8V590H1013.2z    "/><path fill="#181817" d="M1254.2,443.2h52.3V528l60.6-79.7h55.5l-68.5,85.8l73.9,102.7h-59.1l-62.4-89v89h-52.3V443.2z"/><path fill="#181817" d="M1158.9,443.7c-46.1,0-81.6,16.3-84.9,64.3h49.4c2.2-17,11.5-26.4,32-26.4c23.8,0,30.6,12.5,30.6,34.9v4.6    h-21.2c-57.7,0-89.3,15.4-89.3,59.4c0,39.7,28.4,57,62.7,57c29.6,0,43.8-9.5,47.8-23.2V635h52V513.9    C1238,462.7,1205,443.7,1158.9,443.7z M1186,576.9c0,16.1-13.8,29.2-29.9,29.2c-16.1,0-29.5-12.9-29.5-29c0-16.1,12.7-29,28.8-29    h30.6V576.9z"/></svg></a><nav class="nav" aria-label="Navegação principal"><a href="#about">About</a><a href="#services">Capabilities</a><a href="#models">How we work</a><a class="exp-nav" href="#experience">Experience</a><a class="contactlink" href="#contact">Contact ↗</a></nav></header>
+<main id="top">
+<section class="hero wrap" aria-label="Apresentação"><div class="hero-top"><div class="micro">Independent creative studio<br>São Paulo, BR</div><div class="micro">Available for collaboration</div></div><div class="hero-grid"><div class="headline-art" id="headlineArt"><h1><span>Independent</span><span>by design<span class="accent">.</span></span></h1><canvas id="headlineCanvas" aria-hidden="true"></canvas></div></div><div class="hero-bottom"><p>Um estúdio brasileiro criativo independente, livre para pensar, criar e construir de diferentes formas.</p></div></section>
+<section class="about section wrap" id="about"><div class="section-label micro">01 / O estúdio</div><h2>Liberdade para criar<span style="color:var(--accent)">.</span></h2><div><p>Acreditamos que a independência abre espaço para novas ideias, novas conexões e novas maneiras de trabalhar.</p><p class="small">Somos um estúdio independente de design, direção criativa, conteúdo e produção visual. Trabalhamos diretamente com marcas e agências, reunindo as competências certas para cada desafio.</p><p class="small">Uma estrutura flexível, com proximidade, liberdade de pensamento e compromisso com a qualidade de cada entrega.</p></div></section>
+<section class="services dark section wrap" id="services"><div class="section-label micro">02 / Capabilities</div><div class="services-head"><h2>What we do<span style="color:var(--accent)">.</span></h2><p>Da criação à execução. Um conjunto de competências que se conectam de acordo com a necessidade de cada projeto.</p></div>
+<details class="service"><summary><span class="micro">01</span><span class="st">Design &amp; Branding</span><span class="plus" aria-hidden="true">+</span></summary><p>Identidade visual, key visuals, design gráfico, apresentações, materiais institucionais, promocionais e sistemas visuais.</p></details>
+<details class="service"><summary><span class="micro">02</span><span class="st">Creative &amp; Art Direction</span><span class="plus" aria-hidden="true">+</span></summary><p>Conceitos criativos, campanhas, direção de arte, direção fotográfica e consultoria criativa.</p></details>
+<details class="service"><summary><span class="micro">03</span><span class="st">Content &amp; Digital</span><span class="plus" aria-hidden="true">+</span></summary><p>Conteúdo digital, social media, peças de CRM, e-mails, landing pages, adaptações e desdobramentos.</p></details>
+<details class="service"><summary><span class="micro">04</span><span class="st">Motion &amp; Visual Production</span><span class="plus" aria-hidden="true">+</span></summary><p>Motion design, edição de vídeo, produção de imagens, ilustração e assets visuais.</p></details>
+<details class="service"><summary><span class="micro">05</span><span class="st">Creative Technology</span><span class="plus" aria-hidden="true">+</span></summary><p>Creative coding, ferramentas criativas, design generativo e produção assistida por inteligência artificial, conforme as políticas de cada cliente.</p></details>
+<details class="service"><summary><span class="micro">06</span><span class="st">Creative Operations</span><span class="plus" aria-hidden="true">+</span></summary><p>Suporte criativo contínuo, padronização visual, templates, desdobramentos e estruturas de produção sob medida para times de marketing e agências.</p></details></section>
+<section class="models section wrap" id="models"><div class="section-label micro">03 / How we work</div><h2>Different needs.<br>Different ways<span style="color:var(--accent)">.</span></h2><div class="model-grid"><article class="model"><div class="micro">01 / Sob demanda</div><h3>Project<br>based.</h3><p>Projetos com escopo, prazo e entregas definidos. Do desafio criativo à execução.</p></article><article class="model"><div class="micro">02 / Recorrência</div><h3>Creative<br>retainer.</h3><p>Uma parceria contínua para demandas recorrentes, com capacidade e escopo acordados.</p></article><article class="model"><div class="micro">03 / Dedicado</div><h3>Creative<br>hub.</h3><p>Uma estrutura criativa dedicada, desenhada para complementar o time interno e suas necessidades de produção.</p></article></div></section>
+<section class="experience section wrap" id="experience">
+<div class="section-label micro">04 / Experience</div>
+<div class="exp-intro"><h2>New studio.<br>20+ years of<br>experience<span class="accent">.</span></h2></div>
+<div class="exp-copy"><p>Eu sou André Kovadloff, designer gráfico por formação e diretor executivo de criação com mais de duas décadas de experiência, construí minha trajetória em agências como Publicis, Dentsu, FCB, TracyLocke, Newstyle, Tribal Worldwide, Africa, BFerraz, Bullet e Youdare.</p><p>Ao longo desse caminho, liderei projetos para marcas como Brastemp, Coca-Cola, iFood, Colgate, Suvinil, Ambev (Becks, Stella Artois, Andes, Modelo, Brahma), Caloi, Boticário, Avon, Kibon, entre outras. Trabalhos reconhecidos em festivais nacionais e internacionais, tais como Cannes Lions, Clube de Criação, FIP Festival, AMPRO Globes Awards, MAA Globes Awards.</p><p>Também integrei o júri do Effie Awards Brasil, Prêmio Colunistas e AMPRO Globes Awards. Compartilho minha experiência com novas gerações de criativos por meio de mentorias e workshops de storytelling na RedHook e no D&amp;AD Shift.</p><p>Hoje, com o studio ak, levo esse repertório a marcas e agências de maneira independente, em projetos pontuais, parcerias recorrentes e estruturas criativas dedicadas.</p><a class="portfolio-link" href="https://andrekovadloff.com.br/about.html" target="_blank" rel="noopener noreferrer">Conheça minha trajetória ↗</a></div>
+</section>
+<section class="contact wrap" id="contact"><div class="section-label micro">05 / Say hello</div><h2><span>Let's create</span><span>together.</span></h2><div class="contact-bottom"><p>Tem um projeto, uma demanda recorrente ou quer conversar sobre uma nova forma de trabalhar?</p><a class="cta" href="mailto:akovadloff@gmail.com">Vamos conversar ↗</a></div></section>
+</main><footer class="footer wrap"><a class="brand" href="#top" aria-label="studio ak, início"><svg viewBox="488 439 944 202" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#181817" d="M492.6,603.5h22.8c1,7.9,4.9,12.5,15.6,12.5c9.5,0,13.9-3.6,13.9-9.6c0-6.1-5.2-8.6-17.9-10.5     c-23.5-3.6-32.6-10.3-32.6-27.6c0-18.4,16.9-27.6,35-27.6c19.6,0,34.3,7.1,36.5,27.4h-22.5c-1.4-7.3-5.4-10.7-13.9-10.7     c-7.9,0-12.5,3.7-12.5,9.1c0,5.6,4.2,7.8,17.1,9.6c22.1,3.2,34.3,8.8,34.3,27.7c0,19.1-13.9,29.1-37.2,29.1     C507.3,633.1,493.4,622.6,492.6,603.5z"/><path fill="#181817" d="M584.2,605v-44.8h-11.3v-17.4h11.3v-19.1h24.3v19.1h18.6v17.4h-18.6v42.6c0,7.1,3.6,10.5,9.8,10.5     c3.7,0,6.4-0.5,9.3-1.7v18.9c-3.4,1.2-8.3,2.4-14.9,2.4C594.2,632.9,584.2,623.5,584.2,605z"/><path fill="#181817" d="M636.8,599.8v-57h24.3v53.6c0,12,4.9,17.8,15.4,17.8c10.3,0,18.4-6.4,18.4-19.4v-51.9h24.3v88.4H695     v-13.9c-4.6,9-13.5,15.7-28.1,15.7C649.6,633.1,636.8,623,636.8,599.8z"/><path fill="#181817" d="M729,588.3v-1.4c0-29.1,16.7-46.2,38.9-46.2c14.2,0,23,6.3,27.9,15.2v-53.3h24.3v128.5h-24.3v-14.7     c-4.6,9-15.4,16.6-28.4,16.6C745.9,633.1,729,617.7,729,588.3z M796.4,587.4v-1.4c0-17.6-7.8-26.5-21.1-26.5     c-13.7,0-21.3,9.3-21.3,26.9v1.4c0,17.6,8.5,26.2,20.6,26.2C787.5,614,796.4,605.4,796.4,587.4z"/><path fill="#181817" d="M830.6,517.5c0-7.6,6.1-13.4,13.9-13.4c7.9,0,14,5.7,14,13.4c0,7.6-6.1,13.4-14,13.4     C836.7,530.8,830.6,525.1,830.6,517.5z M832.4,542.8h24.3v88.4h-24.3V542.8z"/><path fill="#181817" d="M867.1,588v-1.4c0-27.7,20.1-45.8,46.7-45.8c26.5,0,46.5,17.8,46.5,45.3v1.4c0,27.9-20.1,45.7-46.7,45.7     C887.2,633.1,867.1,615.5,867.1,588z M935.4,587.6v-1.2c0-16.9-7.9-27.1-21.6-27.1c-13.5,0-21.6,9.8-21.6,26.7v1.4     c0,16.9,7.8,27.1,21.6,27.1C927.5,614.5,935.4,604.4,935.4,587.6z"/><path fill="#E34429" d="M1013.2,590c-11.5,0-20.8,9.3-20.8,20.8c0,11.5,9.3,20.8,20.8,20.8c11.5,0,20.8-9.3,20.8-20.8V590H1013.2z    "/><path fill="#181817" d="M1254.2,443.2h52.3V528l60.6-79.7h55.5l-68.5,85.8l73.9,102.7h-59.1l-62.4-89v89h-52.3V443.2z"/><path fill="#181817" d="M1158.9,443.7c-46.1,0-81.6,16.3-84.9,64.3h49.4c2.2-17,11.5-26.4,32-26.4c23.8,0,30.6,12.5,30.6,34.9v4.6    h-21.2c-57.7,0-89.3,15.4-89.3,59.4c0,39.7,28.4,57,62.7,57c29.6,0,43.8-9.5,47.8-23.2V635h52V513.9    C1238,462.7,1205,443.7,1158.9,443.7z M1186,576.9c0,16.1-13.8,29.2-29.9,29.2c-16.1,0-29.5-12.9-29.5-29c0-16.1,12.7-29,28.8-29    h30.6V576.9z"/></svg></a><div class="micro footer-credit">© 2026 studio ak são paulo, brazil</div></footer>
+<script>
+(() => {
+  const art=document.getElementById('headlineArt'), canvas=document.getElementById('headlineCanvas');
+  const ctx=canvas.getContext('2d'); if(!ctx)return;
+  const source=document.createElement('canvas'), pass=document.createElement('canvas');
+  const sc=source.getContext('2d'), pc=pass.getContext('2d'); if(!sc||!pc)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer={x:0,y:0,tx:0,ty:0,on:false,power:0};
+  let raf=0, last=0, time=0, W=0,H=0, scale=1;
+  const lines=['Independent','by design.'];
+  const ink='#181817', accent='#e34429';
+  // Measure the exact family and tracking used in both the static and interactive title.
+  function font(size){sc.font=`700 ${size}px Graphik, Arial, Helvetica, sans-serif`;}
+  function width(text,size){font(size);return sc.measureText(text).width+(text.length-1)*(-.045*size);}
+  function printLine(text,x,y,size){
+    font(size); sc.textBaseline='alphabetic'; sc.textAlign='left';
+    for(let i=0;i<text.length;i++){
+      const prefix=text.slice(0,i+1), glyph=text[i];
+      const at=sc.measureText(prefix).width-sc.measureText(glyph).width-i*.045*size;
+      sc.fillStyle=glyph==='.'?accent:ink;
+      sc.fillText(glyph,x+at,y);
+    }
+  }
+  // Ink fragments: sampled from the actual glyph raster, with spring return.
+  let particles=[], prevX=0,prevY=0, flowX=0,flowY=0, powerV=0, moving=false;
+  function seedParticles(){
+    particles=[];flowX=flowY=powerV=0;moving=false;
+    const pixels=sc.getImageData(0,0,W,H).data;
+    const step=Math.max(5,Math.round(W/185));
+    for(let y=step;y<H-step;y+=step)for(let x=step;x<W-step;x+=step){
+      const i=(y*W+x)*4;if(pixels[i+3]<210)continue;
+      const hash=((x*73856093 ^ y*19349663)>>>0)%1000/1000;
+      if(hash>.72)continue;
+      particles.push({ox:x,oy:y,x,y,vx:0,vy:0,r:step*(.19+hash*.28),color:pixels[i]>100?accent:ink,hash});
+    }
+    prevX=pointer.x;prevY=pointer.y;
+  }
+  function updateParticles(dt){
+    if(reduced.matches){moving=false;return;}
+    const R=Math.min(W*.155,H*.45), ax=pointer.x,ay=pointer.y;
+    const decay=Math.exp(-dt*11);
+    flowX=flowX*decay+(pointer.x-prevX)*(1-decay)/Math.max(dt,.008);
+    flowY=flowY*decay+(pointer.y-prevY)*(1-decay)/Math.max(dt,.008);
+    prevX=ax;prevY=ay;moving=false;
+    const speed=Math.min(1,Math.hypot(flowX,flowY)/Math.max(1,W*.95));
+    const drag=Math.exp(-dt*7.4);
+    for(const p of particles){
+      const dx=p.ox-ax,dy=p.oy-ay,d=Math.hypot(dx,dy);
+      let fx=0,fy=0;
+      if(pointer.on&&d<R){
+        const q=(1-d/R)**2*pointer.power, inv=1/Math.max(d,R*.12);
+        const swirl=Math.sin(p.hash*6.283+time*3.1);
+        fx=q*(dx*inv*R*35+flowX*.85-dy*inv*R*12*swirl);
+        fy=q*(dy*inv*R*35+flowY*.85+dx*inv*R*12*swirl);
+      }
+      p.vx=(p.vx+((p.ox-p.x)*39+fx*(.5+speed*.7))*dt)*drag;
+      p.vy=(p.vy+((p.oy-p.y)*39+fy*(.5+speed*.7))*dt)*drag;
+      p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(Math.hypot(p.x-p.ox,p.y-p.oy)+Math.hypot(p.vx,p.vy)*.05>.2*scale)moving=true;
+      else if(!pointer.on){p.x=p.ox;p.y=p.oy;p.vx=p.vy=0;}
+    }
+  }
+  function drawParticles(){
+    if(!moving||reduced.matches)return;
+    ctx.save();
+    for(const p of particles){
+      const d=Math.hypot(p.x-p.ox,p.y-p.oy);
+      if(d<2.2*scale)continue;
+      const a=Math.min(1,(d-2.2*scale)/(10*scale));
+      ctx.globalAlpha=a*.92;ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.65+.35*a),0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function rebuild(){
+    const w=art.clientWidth;if(!w)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2,2200/w);
+    W=Math.round(w*dpr);scale=W/w;
+    let size=W*.96/width(lines[0],100)*100;
+    font(size);const m=sc.measureText('Independent');const ascent=m.actualBoundingBoxAscent||size*.76;
+    const descent=Math.max(sc.measureText('by design.').actualBoundingBoxDescent||size*.2,m.actualBoundingBoxDescent||0);
+    const margin=size*.12, step=size*.98;
+    H=Math.ceil(margin+ascent+step+descent+margin);
+    canvas.width=source.width=pass.width=W;canvas.height=source.height=pass.height=H;
+    canvas.style.height=(H/scale)+'px';
+    printLine(lines[0],W*.012,margin+ascent,size);
+    printLine(lines[1],W*.012,margin+ascent+step,size);
+    pointer.on=false;pointer.power=0;pointer.x=pointer.tx=W*.5;pointer.y=pointer.ty=H*.5;
+    ctx.clearRect(0,0,W,H);ctx.drawImage(source,0,0);
+    seedParticles();art.classList.add('ready');
+  }
+  // Smooth, compact displacement field: the rest of the headline stays fixed.
+  function render(){
+    ctx.clearRect(0,0,W,H);ctx.drawImage(source,0,0);
+    if(pointer.power<.004||reduced.matches){drawParticles();return;}
+    const R=Math.min(W*.225,H*.49), ax=pointer.x, ay=pointer.y;
+    const f=(x,y)=>{const q=((x-ax)**2+(y-ay)**2)/(R*R);return q>=1?0:(1-q)**2*pointer.power};
+    const dx=(x,y)=>f(x,y)*R*(.30*Math.sin((y-ay)/R*8-time*3)+.22*(x-ax)/R);
+    const dy=(x,y)=>f(x,y)*R*(.23*Math.sin((x-ax)/R*7+time*2.7)+.16*(y-ay)/R);
+    const x0=Math.max(0,Math.floor(ax-R-2)),x1=Math.min(W,Math.ceil(ax+R+2)),y0=Math.max(0,Math.floor(ay-R-2)),y1=Math.min(H,Math.ceil(ay+R+2));
+    const thin=Math.max(2,Math.round(W/300)),wide=Math.max(8,Math.round(W/85));
+    pc.clearRect(0,0,W,H);pc.drawImage(source,0,0);pc.clearRect(x0,y0,x1-x0,y1-y0);
+    pc.save();pc.beginPath();pc.rect(x0,y0,x1-x0,y1-y0);pc.clip();
+    for(let y=y0;y<y1;y+=thin){const sh=Math.min(thin,y1-y);for(let x=x0;x<x1;x+=wide){const sw=Math.min(wide,x1-x),l=x+dx(x,y+sh/2),r=x+sw+dx(x+sw,y+sh/2);pc.drawImage(source,x,y,sw,sh,l,y,Math.max(.5,r-l+.4),sh);}}
+    pc.restore();
+    ctx.clearRect(x0,y0,x1-x0,y1-y0);ctx.save();ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip();
+    for(let x=x0;x<x1;x+=thin){const sw=Math.min(thin,x1-x);for(let y=y0;y<y1;y+=wide){const sh=Math.min(wide,y1-y),t=y+dy(x+sw/2,y),b=y+sh+dy(x+sw/2,y+sh);ctx.drawImage(pass,x,y,sw,sh,x,t,sw,Math.max(.5,b-t+.4));}}
+    ctx.restore();drawParticles();
+  }
+  function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;time+=dt;
+    const k=1-Math.exp(-Math.max(dt,.008)*16);pointer.x+=(pointer.tx-pointer.x)*k;pointer.y+=(pointer.ty-pointer.y)*k;
+    powerV=(powerV+((pointer.on&&!reduced.matches?1:0)-pointer.power)*145*dt)*Math.exp(-dt*12);pointer.power=Math.max(0,Math.min(1.22,pointer.power+powerV*dt));updateParticles(dt);
+    if(!pointer.on&&pointer.power<.004&&Math.abs(powerV)<.04){pointer.power=0;powerV=0;}render();if(pointer.on&&!reduced.matches||pointer.power>0||moving)raf=requestAnimationFrame(tick);else last=0;
+  }
+  function wake(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+  function locate(e){if(reduced.matches)return;const r=canvas.getBoundingClientRect();pointer.tx=(e.clientX-r.left)*W/r.width;pointer.ty=(e.clientY-r.top)*H/r.height;if(!pointer.on&&pointer.power<.01){pointer.x=pointer.tx;pointer.y=pointer.ty;}pointer.on=true;wake();}
+  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||canvas.hasPointerCapture(e.pointerId))locate(e);});
+  canvas.addEventListener('pointerdown',e=>{if(reduced.matches)return;locate(e);if(e.pointerType!=='mouse')canvas.setPointerCapture(e.pointerId);});
+  function release(){pointer.on=false;wake();}
+  canvas.addEventListener('pointerleave',e=>{if(!canvas.hasPointerCapture(e.pointerId))release();});
+  for(const ev of ['pointercancel','lostpointercapture'])canvas.addEventListener(ev,release);
+  canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')release();});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches){pointer.on=false;pointer.power=0;powerV=0;moving=false;render();}else wake();});
+  window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
+  rebuild();
+  let prevWidth=art.clientWidth;new ResizeObserver(()=>{if(art.clientWidth!==prevWidth){prevWidth=art.clientWidth;rebuild();}}).observe(art);
+  if(document.fonts){document.fonts.load('700 100px Graphik').catch(()=>{}).then(rebuild);document.fonts.ready.then(rebuild);}
+})();
+</script></body></html>

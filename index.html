@@ -73,14 +73,14 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
 (() => {
   const art=document.getElementById('headlineArt'), canvas=document.getElementById('headlineCanvas');
   const ctx=canvas.getContext('2d'); if(!ctx)return;
-  const source=document.createElement('canvas'), pass=document.createElement('canvas');
-  const sc=source.getContext('2d'), pc=pass.getContext('2d'); if(!sc||!pc)return;
+  const source=document.createElement('canvas');
+  const sc=source.getContext('2d',{willReadFrequently:true}); if(!sc)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const pointer={x:0,y:0,tx:0,ty:0,on:false,power:0};
-  let raf=0, last=0, time=0, W=0,H=0, scale=1;
+  const pointer={x:0,y:0,tx:0,ty:0,px:0,py:0,vx:0,vy:0,on:false,power:0};
+  let raf=0, last=0, time=0, W=0,H=0, scale=1, particles=[], activeParticles=false;
   const lines=['Independent','by design.'];
   const ink='#181817', accent='#e34429';
-  // Measure the exact family and tracking used in both the static and interactive title.
+
   function font(size){sc.font=`700 ${size}px Graphik, Arial, Helvetica, sans-serif`;}
   function width(text,size){font(size);return sc.measureText(text).width+(text.length-1)*(-.045*size);}
   function printLine(text,x,y,size){
@@ -92,57 +92,31 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
       sc.fillText(glyph,x+at,y);
     }
   }
-  // Ink fragments: sampled from the actual glyph raster, with spring return.
-  let particles=[], prevX=0,prevY=0, flowX=0,flowY=0, powerV=0, moving=false;
+
   function seedParticles(){
-    particles=[];flowX=flowY=powerV=0;moving=false;
-    const pixels=sc.getImageData(0,0,W,H).data;
-    const step=Math.max(5,Math.round(W/185));
-    for(let y=step;y<H-step;y+=step)for(let x=step;x<W-step;x+=step){
-      const i=(y*W+x)*4;if(pixels[i+3]<210)continue;
-      const hash=((x*73856093 ^ y*19349663)>>>0)%1000/1000;
-      if(hash>.72)continue;
-      particles.push({ox:x,oy:y,x,y,vx:0,vy:0,r:step*(.19+hash*.28),color:pixels[i]>100?accent:ink,hash});
-    }
-    prevX=pointer.x;prevY=pointer.y;
-  }
-  function updateParticles(dt){
-    if(reduced.matches){moving=false;return;}
-    const R=Math.min(W*.155,H*.45), ax=pointer.x,ay=pointer.y;
-    const decay=Math.exp(-dt*11);
-    flowX=flowX*decay+(pointer.x-prevX)*(1-decay)/Math.max(dt,.008);
-    flowY=flowY*decay+(pointer.y-prevY)*(1-decay)/Math.max(dt,.008);
-    prevX=ax;prevY=ay;moving=false;
-    const speed=Math.min(1,Math.hypot(flowX,flowY)/Math.max(1,W*.95));
-    const drag=Math.exp(-dt*7.4);
-    for(const p of particles){
-      const dx=p.ox-ax,dy=p.oy-ay,d=Math.hypot(dx,dy);
-      let fx=0,fy=0;
-      if(pointer.on&&d<R){
-        const q=(1-d/R)**2*pointer.power, inv=1/Math.max(d,R*.12);
-        const swirl=Math.sin(p.hash*6.283+time*3.1);
-        fx=q*(dx*inv*R*35+flowX*.85-dy*inv*R*12*swirl);
-        fy=q*(dy*inv*R*35+flowY*.85+dx*inv*R*12*swirl);
+    particles=[];
+    const image=sc.getImageData(0,0,W,H).data;
+    const step=Math.max(2,Math.round(W/420));
+    for(let y=0;y<H;y+=step){
+      for(let x=0;x<W;x+=step){
+        const i=(y*W+x)*4;
+        const alpha=image[i+3];
+        if(alpha<170) continue;
+        const hash=((x*73856093)^(y*19349663))>>>0;
+        if((hash%1000)/1000>.9) continue;
+        particles.push({
+          hx:x, hy:y, x, y,
+          vx:0, vy:0,
+          r:step*(.34+((hash>>4)%100)/250),
+          color:`rgba(${image[i]},${image[i+1]},${image[i+2]},${Math.max(.45,alpha/255)})`,
+          spin:((hash%2000)/1000-1)*1.2,
+          alive:0
+        });
       }
-      p.vx=(p.vx+((p.ox-p.x)*39+fx*(.5+speed*.7))*dt)*drag;
-      p.vy=(p.vy+((p.oy-p.y)*39+fy*(.5+speed*.7))*dt)*drag;
-      p.x+=p.vx*dt;p.y+=p.vy*dt;
-      if(Math.hypot(p.x-p.ox,p.y-p.oy)+Math.hypot(p.vx,p.vy)*.05>.2*scale)moving=true;
-      else if(!pointer.on){p.x=p.ox;p.y=p.oy;p.vx=p.vy=0;}
     }
+    activeParticles=false;
   }
-  function drawParticles(){
-    if(!moving||reduced.matches)return;
-    ctx.save();
-    for(const p of particles){
-      const d=Math.hypot(p.x-p.ox,p.y-p.oy);
-      if(d<2.2*scale)continue;
-      const a=Math.min(1,(d-2.2*scale)/(10*scale));
-      ctx.globalAlpha=a*.92;ctx.fillStyle=p.color;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.65+.35*a),0,Math.PI*2);ctx.fill();
-    }
-    ctx.restore();
-  }
+
   function rebuild(){
     const w=art.clientWidth;if(!w)return;
     const dpr=Math.min(window.devicePixelRatio||1,2,2200/w);
@@ -151,47 +125,132 @@ h1>span:last-child{font-size:1em!important}h1>span .accent{display:inline}
     font(size);const m=sc.measureText('Independent');const ascent=m.actualBoundingBoxAscent||size*.76;
     const descent=Math.max(sc.measureText('by design.').actualBoundingBoxDescent||size*.2,m.actualBoundingBoxDescent||0);
     const margin=size*.12, step=size*.98;
-    H=Math.ceil(margin+ascent+step+descent+margin);
-    canvas.width=source.width=pass.width=W;canvas.height=source.height=pass.height=H;
+    canvas.width=source.width=W;canvas.height=source.height=H=Math.ceil(margin+ascent+step+descent+margin);
     canvas.style.height=(H/scale)+'px';
+    sc.clearRect(0,0,W,H);
     printLine(lines[0],W*.012,margin+ascent,size);
     printLine(lines[1],W*.012,margin+ascent+step,size);
-    pointer.on=false;pointer.power=0;pointer.x=pointer.tx=W*.5;pointer.y=pointer.ty=H*.5;
+    seedParticles();
+    pointer.on=false;pointer.power=0;pointer.vx=pointer.vy=0;
+    pointer.x=pointer.tx=pointer.px=W*.5;pointer.y=pointer.ty=pointer.py=H*.5;
     ctx.clearRect(0,0,W,H);ctx.drawImage(source,0,0);
-    seedParticles();art.classList.add('ready');
+    art.classList.add('ready');
   }
-  // Smooth, compact displacement field: the rest of the headline stays fixed.
+
+  function drawHole(){
+    const R=Math.min(W*.15,H*.38)*(0.65+pointer.power*.6);
+    const grad=ctx.createRadialGradient(pointer.x,pointer.y,R*.06,pointer.x,pointer.y,R);
+    grad.addColorStop(0,'rgba(0,0,0,1)');
+    grad.addColorStop(.72,'rgba(0,0,0,.92)');
+    grad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.arc(pointer.x,pointer.y,R,0,Math.PI*2);ctx.fill();
+    if(Math.hypot(pointer.vx,pointer.vy)>18*scale){
+      const trail=Math.min(10,Math.max(3,Math.round(Math.hypot(pointer.vx,pointer.vy)/(40*scale))));
+      for(let i=1;i<=trail;i++){
+        const t=i/(trail+1), tx=pointer.x-pointer.vx*.03*t, ty=pointer.y-pointer.vy*.03*t;
+        const rg=ctx.createRadialGradient(tx,ty,R*.04,tx,ty,R*(1-t*.05));
+        rg.addColorStop(0,'rgba(0,0,0,.75)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(tx,ty,R*(.86-t*.03),0,Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function updateParticles(dt){
+    if(reduced.matches){activeParticles=false;return;}
+    const ease=1-Math.exp(-dt*16);
+    pointer.x+=(pointer.tx-pointer.x)*ease;
+    pointer.y+=(pointer.ty-pointer.y)*ease;
+    pointer.vx=(pointer.x-pointer.px)/Math.max(dt,.016);
+    pointer.vy=(pointer.y-pointer.py)/Math.max(dt,.016);
+    pointer.px=pointer.x; pointer.py=pointer.y;
+    pointer.power+=((pointer.on?1:0)-pointer.power)*(1-Math.exp(-dt*10));
+    if(!pointer.on&&pointer.power<.004)pointer.power=0;
+
+    const influence=Math.min(W*.22,H*.5)*(0.6+pointer.power*.7);
+    const influence2=influence*influence;
+    activeParticles=false;
+
+    for(const p of particles){
+      const dx=p.x-pointer.x, dy=p.y-pointer.y;
+      const d2=dx*dx+dy*dy;
+      if(pointer.power>.01 && d2<influence2){
+        const d=Math.sqrt(d2)||1;
+        const q=(1-d/influence);
+        const force=q*q*(18+pointer.power*56);
+        const nx=dx/d, ny=dy/d;
+        const tx=-ny, ty=nx;
+        p.vx += (nx*force + tx*(p.spin*9 + pointer.vx*0.012))*dt*60;
+        p.vy += (ny*force + ty*(p.spin*9 + pointer.vy*0.012))*dt*60;
+        p.alive=Math.min(1,p.alive+dt*7);
+      }else{
+        p.alive=Math.max(0,p.alive-dt*3.5);
+      }
+
+      const spring=26;
+      p.vx += (p.hx-p.x)*spring*dt;
+      p.vy += (p.hy-p.y)*spring*dt;
+      const drag=Math.exp(-dt*7.5);
+      p.vx*=drag; p.vy*=drag;
+      p.x+=p.vx*dt; p.y+=p.vy*dt;
+
+      if(!pointer.on){
+        const settle=(1-Math.exp(-dt*8))*0.075;
+        p.x += (p.hx-p.x)*settle;
+        p.y += (p.hy-p.y)*settle;
+      }
+
+      const disp=Math.hypot(p.x-p.hx,p.y-p.hy);
+      if(disp>.4*scale || Math.abs(p.vx)+Math.abs(p.vy)>8 || p.alive>.02) activeParticles=true;
+    }
+  }
+
+  function drawParticles(){
+    for(const p of particles){
+      const disp=Math.hypot(p.x-p.hx,p.y-p.hy);
+      const local=Math.hypot(p.hx-pointer.x,p.hy-pointer.y);
+      if(disp<.22*scale && local>Math.min(W*.18,H*.44) && p.alive<.02) continue;
+      const alpha=Math.max(.2,Math.min(1,p.alive*.75 + disp/(18*scale)));
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*(0.72+Math.min(1,disp/(20*scale))*0.45),0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
   function render(){
-    ctx.clearRect(0,0,W,H);ctx.drawImage(source,0,0);
-    if(pointer.power<.004||reduced.matches){drawParticles();return;}
-    const R=Math.min(W*.225,H*.49), ax=pointer.x, ay=pointer.y;
-    const f=(x,y)=>{const q=((x-ax)**2+(y-ay)**2)/(R*R);return q>=1?0:(1-q)**2*pointer.power};
-    const dx=(x,y)=>f(x,y)*R*(.30*Math.sin((y-ay)/R*8-time*3)+.22*(x-ax)/R);
-    const dy=(x,y)=>f(x,y)*R*(.23*Math.sin((x-ax)/R*7+time*2.7)+.16*(y-ay)/R);
-    const x0=Math.max(0,Math.floor(ax-R-2)),x1=Math.min(W,Math.ceil(ax+R+2)),y0=Math.max(0,Math.floor(ay-R-2)),y1=Math.min(H,Math.ceil(ay+R+2));
-    const thin=Math.max(2,Math.round(W/300)),wide=Math.max(8,Math.round(W/85));
-    pc.clearRect(0,0,W,H);pc.drawImage(source,0,0);pc.clearRect(x0,y0,x1-x0,y1-y0);
-    pc.save();pc.beginPath();pc.rect(x0,y0,x1-x0,y1-y0);pc.clip();
-    for(let y=y0;y<y1;y+=thin){const sh=Math.min(thin,y1-y);for(let x=x0;x<x1;x+=wide){const sw=Math.min(wide,x1-x),l=x+dx(x,y+sh/2),r=x+sw+dx(x+sw,y+sh/2);pc.drawImage(source,x,y,sw,sh,l,y,Math.max(.5,r-l+.4),sh);}}
-    pc.restore();
-    ctx.clearRect(x0,y0,x1-x0,y1-y0);ctx.save();ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip();
-    for(let x=x0;x<x1;x+=thin){const sw=Math.min(thin,x1-x);for(let y=y0;y<y1;y+=wide){const sh=Math.min(wide,y1-y),t=y+dy(x+sw/2,y),b=y+sh+dy(x+sw/2,y+sh);ctx.drawImage(pass,x,y,sw,sh,x,t,sw,Math.max(.5,b-t+.4));}}
-    ctx.restore();drawParticles();
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(source,0,0);
+    if(pointer.power>.004 && !reduced.matches) drawHole();
+    if(activeParticles || pointer.power>.004) drawParticles();
   }
-  function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;time+=dt;
-    const k=1-Math.exp(-Math.max(dt,.008)*16);pointer.x+=(pointer.tx-pointer.x)*k;pointer.y+=(pointer.ty-pointer.y)*k;
-    powerV=(powerV+((pointer.on&&!reduced.matches?1:0)-pointer.power)*145*dt)*Math.exp(-dt*12);pointer.power=Math.max(0,Math.min(1.22,pointer.power+powerV*dt));updateParticles(dt);
-    if(!pointer.on&&pointer.power<.004&&Math.abs(powerV)<.04){pointer.power=0;powerV=0;}render();if(pointer.on&&!reduced.matches||pointer.power>0||moving)raf=requestAnimationFrame(tick);else last=0;
+
+  function tick(now){
+    raf=0;
+    const dt=Math.min(.05,(now-(last||now))/1000);last=now;time+=dt;
+    updateParticles(dt); render();
+    if((pointer.on&&!reduced.matches)||pointer.power>0||activeParticles) raf=requestAnimationFrame(tick); else last=0;
   }
   function wake(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
-  function locate(e){if(reduced.matches)return;const r=canvas.getBoundingClientRect();pointer.tx=(e.clientX-r.left)*W/r.width;pointer.ty=(e.clientY-r.top)*H/r.height;if(!pointer.on&&pointer.power<.01){pointer.x=pointer.tx;pointer.y=pointer.ty;}pointer.on=true;wake();}
+  function locate(e){
+    if(reduced.matches)return;
+    const r=canvas.getBoundingClientRect();
+    pointer.tx=(e.clientX-r.left)*W/r.width; pointer.ty=(e.clientY-r.top)*H/r.height;
+    if(!pointer.on&&pointer.power<.01){pointer.x=pointer.tx;pointer.y=pointer.ty;pointer.px=pointer.tx;pointer.py=pointer.ty;}
+    pointer.on=true; wake();
+  }
   canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||canvas.hasPointerCapture(e.pointerId))locate(e);});
   canvas.addEventListener('pointerdown',e=>{if(reduced.matches)return;locate(e);if(e.pointerType!=='mouse')canvas.setPointerCapture(e.pointerId);});
   function release(){pointer.on=false;wake();}
   canvas.addEventListener('pointerleave',e=>{if(!canvas.hasPointerCapture(e.pointerId))release();});
   for(const ev of ['pointercancel','lostpointercapture'])canvas.addEventListener(ev,release);
   canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')release();});
-  reduced.addEventListener?.('change',()=>{if(reduced.matches){pointer.on=false;pointer.power=0;powerV=0;moving=false;render();}else wake();});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches)release();else wake();});
   window.addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
   rebuild();
   let prevWidth=art.clientWidth;new ResizeObserver(()=>{if(art.clientWidth!==prevWidth){prevWidth=art.clientWidth;rebuild();}}).observe(art);
